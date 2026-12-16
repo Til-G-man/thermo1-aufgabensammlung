@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermo 1 – Zusammenfassung pro Kapitel</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--bg:#f4f5f3;--fl:#fff;--tx:#1d2422;--mt:#5d6965;--li:#d9dedb;--ak:#0b6b57;--akh:#e2f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--fl:#1d2321;--tx:#e6ebe9;--mt:#97a39f;--li:#323a37;--ak:#5cc7ab;--akh:#1f3a33}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 18px 60px;background:var(--fl);min-height:100vh}
+h1{font-size:26px;margin:.3em 0}h2{font-size:20px;margin:1.8em 0 .5em;padding-top:.6em;border-top:1px solid var(--li)}
+a{color:var(--ak)}.mt{color:var(--mt);font-size:14px}
+table{border-collapse:collapse;margin:10px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--li);padding:5px 9px;text-align:left;vertical-align:top}th{background:var(--akh)}
+.tex{overflow-x:auto;padding:6px 10px;margin:8px 0;background:var(--bg);border-radius:8px}
+nav{position:sticky;top:0;background:var(--fl);border-bottom:1px solid var(--li);padding:8px 18px;font-size:14px;z-index:2}
+nav select{font:inherit;max-width:100%}
+li p{margin:.2em 0}
+@media print{nav{display:none}main{max-width:none}}
+</style></head><body>
+<nav><select id="sp" aria-label="Kapitel"><option value="">Kapitel springen …</option></select></nav>
+<main>
+<h1 id="thermodynamik-i-zusammenfassung-pro-kapitel">Thermodynamik I – Zusammenfassung pro Kapitel</h1>
+<p class="mt">Stand 25.11.2026 · <a href="ThDI_Moran_Shapiro_Thermodynamic_Properties_short.pdf">Tabellensammlung</a> · <a href="index.html" data-lokal="Aufgabensammlung.html">zurück zur Aufgabensammlung</a></p>
+<p>Pro Kapitel die Kernformeln, die Annahmen dahinter und die typischen Fallstricke, abgestimmt auf die Formelsammlung (Stand 05.01.2024), die Vorlesungen VL1–VL10 (HS26) und die Rechenübungen RU01–RU09.</p>
+<h2 id="lösungsschema-für-jede-aufgabe">Lösungsschema für jede Aufgabe</h2>
+<p>Fast jede Klausuraufgabe lässt sich mit denselben sechs Schritten lösen; die meisten Punktverluste entstehen in Schritt 1–3, nicht beim Rechnen.</p>
+<ol><li><p><strong>System festlegen:</strong> Systemgrenze zeichnen, geschlossen / offen / halboffen, stationär oder instationär. Die Wahl der Grenze entscheidet, was Q und was W ist (VL2, Beispiel Tank mit Kupferplatte).</p></li><li><p><strong>Zustände sammeln:</strong> Tabelle mit p, T, v, u, h, s (bzw. x) für jeden Zustandspunkt. Zwei unabhängige intensive Grössen legen einen Zustand fest (Zustandsprinzip); im Nassdampfgebiet sind p und T <strong>nicht</strong> unabhängig.</p></li><li><p><strong>Stoffmodell wählen:</strong> ideales Gas (Tab. A-22/A-23), perfektes Gas (cp, cv konstant), ideale Flüssigkeit oder Realstoff (Dampftafeln A-2 bis A-5).</p></li><li><p><strong>Bilanzen aufschreiben:</strong> Masse → Energie → Entropie (→ Exergie), jeweils allgemein aus der Formelsammlung, dann Terme streichen und die Annahme dazuschreiben.</p></li><li><p><strong>Prozessgrössen:</strong> W und Q aus dem Prozessverlauf (Polytrope, isobar, isochor …) bzw. aus der Bilanz.</p></li><li><p><strong>Plausibilitätscheck:</strong> Vorzeichen (Arbeit abgegeben &gt; 0, Wärme zugeführt &gt; 0), S_erz ≥ 0, η &lt; η_Carnot, Einheiten (kJ vs. J, bar vs. Pa, °C vs. K).</p></li></ol>
+<p><strong>Vorzeichenkonvention (Formelsammlung):</strong> zugeführte Massen- und Wärmeströme positiv, abgeführte negativ; <strong>zugeführte Arbeit negativ, abgeführte Arbeit positiv</strong>.</p>
+<h2 id="kapitel-1-konzepte-und-definitionen-vl1">Kapitel 1 – Konzepte und Definitionen (VL1)</h2>
+<p>Thermodynamik beschreibt Systeme über Zustandsgrössen; Arbeit und Wärme sind dagegen Prozessgrössen, die nur während einer Zustandsänderung existieren.</p>
+<p><strong>Systemarten</strong></p>
+<table><thead><tr><th>Kriterium</th><th>Variante A</th><th>Variante B</th></tr></thead><tbody><tr><td>Massenaustausch</td><td>geschlossen (kein Massenfluss)</td><td>offen / Kontrollvolumen (durchströmt)</td></tr><tr><td>Wärme</td><td>adiabat / isoliert (Q = 0)</td><td>diatherm (Q ≠ 0)</td></tr><tr><td>Inhalt</td><td>homogen</td><td>heterogen (z.B. Eiswasser, siedendes Wasser)</td></tr></tbody></table>
+<p><strong>Kernformeln</strong></p>
+<div class="tex">\rho = \frac{m}{V}, \quad v = \frac{V}{m} = \frac{1}{\rho}, \quad \bar v = v\,M, \quad N = \frac{m}{M}N_A</div>
+<div class="tex">p = \frac{F_\text{normal}}{A}, \qquad p - p_\text{atm} = \rho_F\, g\, L \;(\text{Manometer})</div>
+<div class="tex">T[\mathrm{K}] = T[^\circ\mathrm{C}] + 273.15, \qquad 1\,\mathrm{bar} = 10^5\,\mathrm{Pa}, \qquad 1\,\mathrm{atm} = 1.01325\,\mathrm{bar}</div>
+<p><strong>Annahmen</strong></p>
+<ul><li><p>Kontinuumsbetrachtung: Materie wird trotz Molekülstruktur als kontinuierlich behandelt.</p></li><li><ol start="0"><li><p>Hauptsatz: Sind A und B je mit C im thermischen Gleichgewicht, dann auch A mit B (gleiche Temperatur).</p></li></ol></li></ul>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>Intensiv (p, T, v, u, h, s) vs. extensiv (V, m, U, H, S): spezifische Grössen sind intensiv.</p></li><li><p>Temperaturen in Formeln mit Verhältnissen oder ln (Gasgesetz, Carnot, Entropie) immer in <strong>Kelvin</strong>; bei Differenzen ist °C = K.</p></li><li><p>Manometer zeigt den Überdruck; für das Gasgesetz den Absolutdruck nehmen.</p></li><li><p>Molare Grössen (Querstrich, pro kmol) nicht mit massenspezifischen (pro kg) mischen: M in kg/kmol.</p></li></ul>
+<h2 id="kapitel-2-1-hauptsatz-am-geschlossenen-system-vl2">Kapitel 2 – 1. Hauptsatz am geschlossenen System (VL2)</h2>
+<p>Energie bleibt erhalten: die Änderung der Systemenergie ist zugeführte Wärme minus abgegebene Arbeit.</p>
+<p><strong>Kernformeln</strong></p>
+<div class="tex">E = U + KE + PE, \qquad KE = \tfrac12 m w^2, \qquad PE = m g z</div>
+<div class="tex">\Delta E = Q_{12} - W_{12} \quad\text{bzw.}\quad \frac{dE}{dt} = \sum_j \dot Q_j - \sum_n \dot W_n</div>
+<p>Volumenänderungsarbeit (quasistatisch), Arbeit = Fläche unter p(V):</p>
+<div class="tex">W_{V,12} = \int_{V_1}^{V_2} p\,dV \qquad (\text{Expansion } dV&gt;0 \Rightarrow W&gt;0)</div>
+<p>Kreisprozesse (ΔE_KP = 0, also W_KP = Q_KP):</p>
+<div class="tex">\eta_{th} = \frac{|W_{KP}|}{|Q_{zu}|} = 1 - \frac{|Q_{ab}|}{|Q_{zu}|}, \qquad \varepsilon_K = \frac{|Q_{zu}|}{|W_{KP}|}, \qquad \varepsilon_W = \frac{|Q_{ab}|}{|W_{KP}|} = \varepsilon_K + 1</div>
+<p><strong>Annahmen</strong></p>
+<ul><li><p>Oft ΔKE = ΔPE = 0, dann ΔU = Q − W.</p></li><li><p>∫p dV gilt nur quasistatisch (Druck im ganzen Volumen homogen); sonst W ≠ ∫p dV (siehe Kapitel 8).</p></li></ul>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>Q und W sind wegabhängig: niemals „Q₂ − Q₁“ schreiben, sondern Q₁₂.</p></li><li><p>Vorzeichen: zugeführte Arbeit (Propeller, Heizwendel, Kompression) ist <strong>negativ</strong>. Elektrische Heizwendel = Arbeit, nicht Wärme, wenn sie innerhalb der Systemgrenze liegt.</p></li><li><p>Systemgrenze verschieben ändert die Bilanz: dieselbe Heizung ist je nach Grenze Q, W oder intern (Ė = 0).</p></li><li><p>Mehrere Arbeiten summieren (Kolben + Propeller + elektrisch) und jede mit eigenem Vorzeichen einsetzen.</p></li><li><p>Leistungszahl Wärmepumpe ≠ Kältemaschine: ε_W bezieht sich auf die abgegebene, ε_K auf die aufgenommene Wärme.</p></li></ul>
+<h2 id="kapitel-3-ideales-und-perfektes-gas-vl3">Kapitel 3 – Ideales und perfektes Gas (VL3)</h2>
+<p>Beim idealen Gas hängen u und h nur von T ab; das perfekte Gas ist zusätzlich mit konstanten cp und cv vereinfacht.</p>
+<p><strong>Kernformeln</strong></p>
+<div class="tex">pv = RT, \quad pV = mRT, \quad pV = n\bar R T, \qquad R = \frac{\bar R}{M}, \quad \bar R = 8.314\,\frac{\mathrm{kJ}}{\mathrm{kmol\,K}}</div>
+<div class="tex">h = u + pv, \qquad c_v = \left(\frac{\partial u}{\partial T}\right)_v, \qquad c_p = \left(\frac{\partial h}{\partial T}\right)_p</div>
+<div class="tex">c_p - c_v = R, \qquad \kappa = \frac{c_p}{c_v}, \qquad c_v = \frac{R}{\kappa-1}, \qquad c_p = \frac{\kappa R}{\kappa-1}</div>
+<table><thead><tr><th>Modell</th><th>u, h</th><th>Berechnung</th></tr></thead><tbody><tr><td>Ideales Gas (ig)</td><td>u(T), h(T), cp(T), cv(T)</td><td>Δu = ∫cv(T) dT, Δh = ∫cp(T) dT oder Tabellen A-22/A-23</td></tr><tr><td>Perfektes Gas (pg)</td><td>wie ig, aber cp, cv, κ konstant</td><td>Δu = cv·ΔT, Δh = cp·ΔT</td></tr><tr><td>Realgas</td><td>Z = pv/(RT) ≠ 1</td><td>Realgasfaktor, reduzierte Grössen p/pc, T/Tc</td></tr></tbody></table>
+<p><strong>Annahmen</strong></p>
+<ul><li><p>Keine Wechselwirkung zwischen Molekülen (p → 0, weit vom kritischen Punkt); Luft bei Umgebungsbedingungen ist gut ideal.</p></li><li><p>Mittelwerte von cp/cv nur bei kleinen Temperaturdifferenzen sinnvoll.</p></li></ul>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>Δu = ∫cv dT gilt beim idealen Gas für <strong>jeden</strong> Prozess, auch wenn v nicht konstant ist (Clicker VL3). Analog Δh = ∫cp dT auch bei p₁ ≠ p₂.</p></li><li><p>cv heißt nicht „Q bei konstantem Volumen“ in jedem Fall: Q = m·cv·ΔT nur bei isochorem Prozess ohne weitere Arbeit.</p></li><li><p>R ist stoffspezifisch (Luft ≈ 0.287 kJ/(kg K)), R̄ (molar) universell. Einheiten kJ vs. J sauber halten.</p></li><li><p>Tabellen A-22/A-23 haben den Bezugspunkt u(0 K) = 0; bei Gemischen oder Behältern mit zwei Gasen jede Komponente separat bilanzieren (RU02 2.2).</p></li></ul>
+<h2 id="kapitel-4-polytrope-zustandsänderungen-vl4">Kapitel 4 – Polytrope Zustandsänderungen (VL4)</h2>
+<p>Fast jeder Gasprozess lässt sich als Polytrope p·vⁿ = const darstellen; n bestimmt den Prozesstyp und damit Arbeit und Wärme.</p>
+<table><thead><tr><th>Prozess</th><th>n</th><th>Bedingung</th></tr></thead><tbody><tr><td>Isobar</td><td>0</td><td>p = const</td></tr><tr><td>Isotherm (ideales Gas)</td><td>1</td><td>T = const</td></tr><tr><td>Isentrop (adiabat + reversibel)</td><td>κ</td><td>s = const</td></tr><tr><td>Isochor</td><td>∞</td><td>v = const</td></tr></tbody></table>
+<p><strong>Kernformeln (ideales Gas)</strong></p>
+<div class="tex">p_1 v_1^n = p_2 v_2^n, \qquad \frac{T_2}{T_1} = \left(\frac{p_2}{p_1}\right)^{\frac{n-1}{n}} = \left(\frac{v_1}{v_2}\right)^{n-1}</div>
+<div class="tex">w_{V,12} = \int p\,dv = \frac{p_2 v_2 - p_1 v_1}{1-n} = \frac{R(T_2 - T_1)}{1-n} \quad (n \neq 1)</div>
+<div class="tex">w_{V,12} = p_1 v_1 \ln\frac{v_2}{v_1} = RT \ln\frac{p_1}{p_2} \quad (n = 1)</div>
+<p>Danach Wärme über den 1. Hauptsatz: q₁₂ = (u₂ − u₁) + w₁₂.</p>
+<p><strong>Annahmen</strong></p>
+<ul><li><p>Quasistatisch (reversible Volumenarbeit); ideales Gas für die T-Beziehungen.</p></li><li><p>n = κ nur für adiabat <strong>und</strong> reibungsfrei; mit konstantem κ (perfektes Gas).</p></li></ul>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>„Adiabat“ allein heißt nicht n = κ: mit Reibung/Dissipation ist der Prozess adiabat, aber nicht isentrop.</p></li><li><p>Bei n = 1 nicht die allgemeine Formel nehmen (Division durch null), sondern die ln-Form.</p></li><li><p>Isotherm heißt beim idealen Gas Δu = 0, also Q = W – Wärme wird zugeführt, obwohl T konstant bleibt.</p></li><li><p>Bei temperaturabhängigem cv (z.B. cv = 0.6 + 2.5·10⁻⁴·T) Δu durch Integration bestimmen, nicht cv(T₁)·ΔT (VL4/5 Beispiel: m = 0.397 kg, T₂ = 243.6 K).</p></li><li><p>Grössere Volumenarbeit bei gleicher Expansion: je kleiner n, desto flacher die Kurve, desto mehr Arbeit (n = 0 &gt; n = 1 &gt; n = 1.5).</p></li></ul>
+<h2 id="kapitel-5-kinetische-gastheorie-vl45">Kapitel 5 – Kinetische Gastheorie (VL4–5)</h2>
+<p>Druck ist Impulsübertrag vieler Molekülstösse, und die innere Energie eines idealen Gases ist reine Bewegungsenergie der Moleküle; daraus folgen cv und cp über die Zahl der Freiheitsgrade f.</p>
+<p><strong>Kernformeln</strong></p>
+<div class="tex">p = \tfrac13\, n\, m_M\, \overline{w^2}, \qquad pV = \tfrac23 U \;(\text{einatomig}), \qquad \Delta(\text{Impuls}) = 2 m_M w_x</div>
+<div class="tex">u = \frac{f}{2} R T, \qquad h = \left(\frac{f}{2}+1\right) R T, \qquad c_v = \frac{f}{2}R, \qquad c_p = \left(\frac{f}{2}+1\right)R, \qquad \kappa = \frac{f+2}{f}</div>
+<table><thead><tr><th>Molekül</th><th>f</th><th>cv</th><th>cp</th><th>κ</th></tr></thead><tbody><tr><td>Einatomig (He, Ar)</td><td>3</td><td>3/2 R</td><td>5/2 R</td><td>1.67</td></tr><tr><td>Zweiatomig (N₂, O₂, Luft)</td><td>5</td><td>5/2 R</td><td>7/2 R</td><td>1.4</td></tr><tr><td>CO₂ bei 1800 K (Schwingungen angeregt)</td><td>12</td><td>6 R</td><td>7 R</td><td>≈ 1.17</td></tr></tbody></table>
+<p><strong>Annahmen</strong></p>
+<ul><li><p>Moleküle als Massenpunkte, nur elastische Stösse, keine Wechselwirkung sonst; isotrope Geschwindigkeitsverteilung.</p></li><li><p>Gleichverteilung: jeder Freiheitsgrad trägt ½ kT pro Molekül.</p></li></ul>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>f zählt Translation (3) + Rotation (2 bzw. 3) + angeregte Schwingungen; Schwingungen erst bei hoher T – deshalb steigt cp(T) bei realen Gasen.</p></li><li><p>Temperatur ist ein Mass für die mittlere kinetische Energie, nicht für die Wärme im System.</p></li><li><p>Clicker-Frage: cv = (f/2)·R, nicht f/2 oder (f/2)·RT.</p></li></ul>
+<h2 id="kapitel-6-wasser-als-realstoff-und-tabellen-vl56">Kapitel 6 – Wasser als Realstoff und Tabellen (VL5–6)</h2>
+<p>Für Wasser gibt es keine einfache Zustandsgleichung: Werte kommen aus den Dampftafeln, und zuerst muss man herausfinden, in welchem Gebiet der Zustand liegt.</p>
+<p><strong>Kennwerte Wasser:</strong> kritischer Punkt Tc = 647.3 K, pc = 220.9 bar; Tripelpunkt 0.01 °C, 0.00611 bar; Bezug u_f(0.01 °C) = 0. Bei 1 bar: h_f = 417.46 kJ/kg, h_g = 2675.5 kJ/kg, h_fg = 2258 kJ/kg.</p>
+<p><strong>Gebiet bestimmen (bei gegebenem p oder T)</strong></p>
+<table><thead><tr><th>Vergleich</th><th>Gebiet</th><th>Tabelle</th></tr></thead><tbody><tr><td>v &lt; v_f bzw. T &lt; T_sat(p)</td><td>unterkühlte (komprimierte) Flüssigkeit</td><td>A-5 oder Näherung ideale Flüssigkeit</td></tr><tr><td>v_f ≤ v ≤ v_g</td><td>Nassdampf, p und T gekoppelt</td><td>A-2 (nach T), A-3 (nach p)</td></tr><tr><td>v &gt; v_g bzw. T &gt; T_sat(p)</td><td>überhitzter Dampf, p und T unabhängig</td><td>A-4, linear interpolieren</td></tr></tbody></table>
+<p><strong>Kernformeln Nassdampf</strong> (φ = v, u, h, s)</p>
+<div class="tex">x = \frac{m_g}{m_g + m_f}, \qquad \varphi = \varphi_f + x\,(\varphi_g - \varphi_f) = (1-x)\,\varphi_f + x\,\varphi_g, \qquad x = \frac{v - v_f}{v_g - v_f}</div>
+<p><strong>Ideale (inkompressible) Flüssigkeit</strong></p>
+<div class="tex">v \approx v_f(T), \quad u \approx u_f(T), \quad h(T,p) \approx h_f(T) + v_f(T)\,\big(p - p_{sat}(T)\big), \quad c_p = c_v = c</div>
+<p><strong>Annahmen</strong></p>
+<ul><li><p>Inkompressibel gut für p &lt; 100 bar und T &lt; 300 °C; Druckkorrektur oft vernachlässigbar gegen h_f.</p></li><li><p>Lineare Interpolation zwischen Tabellenwerten.</p></li></ul>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>Im Nassdampfgebiet genügt (p, T) nicht – man braucht x oder v/u/h. Verdampfung ist gleichzeitig isobar <strong>und</strong> isotherm.</p></li><li><p>Isochore Abkühlung von überhitztem Dampf landet oft im Nassdampf (VL6: 300 °C, 3 MPa → 200 °C: x₂ = 0.633). v bleibt konstant, nicht x.</p></li><li><p>Unterkühlte Flüssigkeit nicht mit Werten des gesättigten Dampfs verwechseln; f = flüssig, g = gasförmig.</p></li><li><p>Die Masse in einem starren Tank bleibt fix: v = V/m ist der Schlüssel zur Gebietsbestimmung.</p></li><li><p>Phasenübergang im Gefrierfach ist Desublimation (Partialdruck unter Tripelpunkt), nicht Gefrieren.</p></li><li><p>Druck-Einheiten der Tabellen (MPa vs. bar) prüfen.</p></li></ul>
+<h2 id="kapitel-7-1-hauptsatz-am-offenen-system-vl7">Kapitel 7 – 1. Hauptsatz am offenen System (VL7)</h2>
+<p>Im offenen System trägt jeder Massenstrom Energie mit; Ein- und Ausschiebearbeit (p·v) steckt in der Enthalpie, sodass nur die technische Arbeit W_t übrig bleibt.</p>
+<p><strong>Kernformeln</strong></p>
+<div class="tex">\frac{dm}{dt} = \sum \dot m_e - \sum \dot m_a, \qquad \dot m = \rho\,\dot V = \rho A w</div>
+<div class="tex">\frac{dE}{dt} = \sum_i \dot m_i\left(h_i + \frac{w_i^2}{2} + g z_i\right) + \sum_j \dot Q_j - \sum_n \dot W_n</div>
+<p>Stationärer Fliessprozess, ein Massenstrom:</p>
+<div class="tex">0 = \dot m\left[h_e - h_a + \frac{w_e^2 - w_a^2}{2} + g(z_e - z_a)\right] + \sum_j \dot Q_j - \sum_n \dot W_{t,n}</div>
+<p>Halboffenes System (Tank füllen/entleeren, Eintrittszustand konstant):</p>
+<div class="tex">m_2 u_2 - m_1 u_1 = \sum_i \Delta m_i \left(h_i + \frac{w_i^2}{2} + g z_i\right) + \sum_j Q_j - \sum_n W_n</div>
+<p>Reversible technische Arbeit: w_t,rev = −∫v dp − Δke − Δpe.</p>
+<p><strong>Typische Bauteile (stationär)</strong></p>
+<table><thead><tr><th>Bauteil</th><th>Annahmen</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Düse / Diffusor</td><td>Q = 0, W_t = 0, Δpe = 0</td><td>h_e + w_e²/2 = h_a + w_a²/2</td></tr><tr><td>Drossel</td><td>adiabat, W_t = 0, Δke ≈ 0</td><td>h_e = h_a (isenthalp)</td></tr><tr><td>Turbine</td><td>meist adiabat, Δke = Δpe = 0</td><td>Ẇ_t = ṁ (h_e − h_a) &gt; 0</td></tr><tr><td>Verdichter / Pumpe</td><td>Δke = Δpe = 0, ggf. Q ≠ 0</td><td>Ẇ_t − Q̇ = ṁ (h_e − h_a) &lt; 0</td></tr><tr><td>Wärmetauscher</td><td>W_t = 0, aussen adiabat</td><td>ṁ_1 (h_e − h_a)_1 = ṁ_2 (h_a − h_e)_2</td></tr></tbody></table>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>Im offenen System h verwenden, nicht u – ausser für den Inhalt im halboffenen System (m₂u₂ − m₁u₁ links, aber Δm·h für die Ströme rechts).</p></li><li><p>Beim Entleeren ist Δm negativ einzusetzen; bei variablem Austrittszustand mit Mittelwert oder Integration rechnen (RU05 5.2).</p></li><li><p>Bei Düsen ist Δke nicht vernachlässigbar; w²/2 in m²/s² = J/kg, also durch 1000 für kJ/kg teilen.</p></li><li><p>Mehrere Zu- und Abflüsse (Turbine mit Anzapfung, RU05 5.4): erst Massenbilanz, dann Energiebilanz mit jedem Strom einzeln.</p></li><li><p>Wärmetauscher: Systemgrenze um den ganzen Apparat → Q = 0; um einen Strom → Q = übertragene Wärme.</p></li></ul>
+<h2 id="kapitel-8-dissipation-und-carnot-prozess-vl8">Kapitel 8 – Dissipation und Carnot-Prozess (VL8)</h2>
+<p>Reale Prozesse verlieren durch Dissipation Arbeitsfähigkeit; der reversible Carnot-Prozess setzt die Obergrenze für jede Wärmekraftmaschine, und sie hängt nur von den beiden Temperaturen ab.</p>
+<p><strong>Kernformeln</strong></p>
+<div class="tex">w_{12} = w_{12}^{rev} - \varphi_{12}, \qquad w_{V,12}^{rev} = \int_1^2 p\,dv, \qquad \varphi_{12} \ge 0</div>
+<div class="tex">\eta_{Carnot} = 1 - \frac{T_{ab}}{T_{zu}}, \qquad \varepsilon_{W,rev} = \frac{T_{h}}{T_{h} - T_{k}}, \qquad \varepsilon_{K,rev} = \frac{T_{k}}{T_{h} - T_{k}}</div>
+<p><strong>Carnot-Prozess (ideales Gas)</strong></p>
+<ol><li><p>1→2 isotherme Expansion bei T_zu (Q₁₂ zugeführt)</p></li><li><p>2→3 adiabate (isentrope) Expansion, T sinkt auf T_ab</p></li><li><p>3→4 isotherme Kompression bei T_ab (Q₃₄ abgeführt)</p></li><li><p>4→1 adiabate (isentrope) Verdichtung, T steigt auf T_zu</p></li></ol>
+<p>Mit der Adiabatengleichung gilt v₂/v₁ = v₃/v₄, daraus |Q_ab|/|Q_zu| = T_ab/T_zu.</p>
+<p><strong>Annahmen und Begriffe</strong></p>
+<ul><li><p>Reversibel = Anfangszustand wieder erreichbar, ohne dass in System <strong>und</strong> Umgebung eine Veränderung bleibt. Reale Prozesse sind nie reversibel.</p></li><li><p>Reversible Arbeit: reibungsfrei, quasistatisch (p = p_aussen). Reversible Wärmeübertragung: bei verschwindender Temperaturdifferenz.</p></li><li><p>Typische Irreversibilitäten: Wärmeübertragung über endliches ΔT, ungehemmte Expansion, Reibung, Mischung, chemische Reaktion, elektrischer Widerstand, inelastische Verformung.</p></li></ul>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>Carnot-Temperaturen immer in Kelvin; T_zu, T_ab sind die Temperaturen der Reservoirs (bzw. des Arbeitsmediums bei reversibler Übertragung).</p></li><li><p>η_Carnot gilt für <strong>alle</strong> Arbeitsmedien und auch für stationäre Fliessprozesse; jeder reale Prozess liegt darunter (Plausibilitätscheck).</p></li><li><p>Bei Reibung im Kolben: die vom Gas geleistete Arbeit ∫p dV ist nicht die nach aussen abgegebene Arbeit; die Differenz ist die Dissipation (RU06 6.2).</p></li><li><p>Zwei reversible Kreisprozesse in Serie haben zusammen den Carnot-Wirkungsgrad zwischen der höchsten und tiefsten Temperatur (RU06 6.5).</p></li><li><p>Warum keine Carnot-Maschine in der Praxis: kleine Nutzarbeit bei grossen Druck- und Volumenänderungen; isotherme Wärmeübertragung schwer realisierbar.</p></li></ul>
+<h2 id="kapitel-9-2-hauptsatz-und-entropiebilanz-vl9">Kapitel 9 – 2. Hauptsatz und Entropiebilanz (VL9)</h2>
+<p>Entropie ist eine extensive Zustandsgrösse, die nur mit Wärme und Masse über die Grenze fliesst und im System nur erzeugt, nie vernichtet wird: S_erz ≥ 0 ist der 2. Hauptsatz.</p>
+<p><strong>Kernformeln</strong></p>
+<div class="tex">dS = \left(\frac{\delta Q}{T}\right)_{rev}, \qquad dU = T\,dS - p\,dV, \qquad dH = T\,dS + V\,dp \quad(\text{Fundamentalgleichungen, gelten immer})</div>
+<div class="tex">\frac{dS}{dt} = \sum_i \dot m_i s_i + \sum_j \frac{\dot Q_j}{T_j} + \dot S_{erz}, \qquad \dot S_{erz} \ge 0</div>
+<table><thead><tr><th>System</th><th>Entropiebilanz</th></tr></thead><tbody><tr><td>Geschlossen</td><td>m (s₂ − s₁) = Σ Q_j / T_j + S_erz</td></tr><tr><td>Stationärer Fliessprozess, ein Strom</td><td>0 = ṁ (s_e − s_a) + Σ Q̇_j / T_j + Ṡ_erz</td></tr><tr><td>Halboffen</td><td>m₂s₂ − m₁s₁ = Σ Δm_i s_i + Σ Q_j / T_j + S_erz</td></tr><tr><td>Geschlossen + isoliert</td><td>ΔS = S_erz ≥ 0 (Entropie kann nur zunehmen)</td></tr><tr><td>Kreisprozess</td><td>ΔS_KP = 0, also Σ Q_j / T_j = −S_erz ≤ 0 (Clausius)</td></tr></tbody></table>
+<p>Entropieerzeugung durch Temperatur- bzw. Druckausgleich:</p>
+<div class="tex">S_{erz} = Q\left(\frac{1}{T_2} - \frac{1}{T_1}\right) = Q\,\frac{T_1 - T_2}{T_1 T_2} \;(T_1 &gt; T_2), \qquad S_{erz} \approx \frac{(p_1 - p_2)}{T}\,\Delta V</div>
+<p>Thermodynamische Mitteltemperatur (für Wärmeübertrag bei veränderlicher T):</p>
+<div class="tex">\bar T = \frac{\int_e^a T\,ds}{s_a - s_e} = \frac{q_{rev}}{s_a - s_e}</div>
+<p><strong>Formulierungen des 2. Hauptsatzes</strong></p>
+<ul><li><p>Clausius: Wärme geht nicht von selbst von kalt nach warm.</p></li><li><p>Kelvin-Planck: Keine periodisch arbeitende Maschine, die nur eine Last hebt und einen Wärmespeicher abkühlt (kein Perpetuum mobile 2. Art).</p></li></ul>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>T_j ist die Temperatur <strong>an der Systemgrenze</strong>, wo die Wärme übertritt. Wahl der Grenze bestimmt, ob die Erzeugung im System zählt (Tassenwand-Beispiel).</p></li><li><p>Arbeit transportiert keine Entropie; nur Wärme und Masse.</p></li><li><p>ΔS eines Systems darf negativ sein (Wärmeabfuhr); nur S_erz muss ≥ 0 sein. Die Erde ist nicht isoliert.</p></li><li><p>Adiabat und reversibel ⇒ s = const. Adiabat und irreversibel ⇒ s steigt.</p></li><li><p>Rundungsfehler können ein winziges S_erz ≠ 0 im reversiblen Kreisprozess ergeben (RU07) – das ist kein Fehler im Ansatz.</p></li><li><p>Ergebnis S_erz &lt; 0 heißt: Prozess unmöglich oder Vorzeichenfehler bei Q.</p></li></ul>
+<h2 id="kapitel-10-entropie-der-stoffmodelle-isentrope-t-s-diagramm-vl10">Kapitel 10 – Entropie der Stoffmodelle, Isentrope, T-s-Diagramm (VL10)</h2>
+<p>Die Entropieänderung folgt aus der Fundamentalgleichung plus Stoffmodell; die Isentrope (adiabat + reversibel) ist der Referenzprozess für Turbinen, Verdichter und Düsen.</p>
+<p><strong>Entropie je Stoffmodell</strong></p>
+<table><thead><tr><th>Modell</th><th>s₂ − s₁</th></tr></thead><tbody><tr><td>Ideale Flüssigkeit</td><td>∫ c(T)/T dT = c · ln(T₂/T₁); Tabelle: s ≈ s_f(T)</td></tr><tr><td>Ideales Gas, Tabelle</td><td>s⁰(T₂) − s⁰(T₁) − R · ln(p₂/p₁)</td></tr><tr><td>Perfektes Gas</td><td>cp · ln(T₂/T₁) − R · ln(p₂/p₁) = cv · ln(T₂/T₁) + R · ln(v₂/v₁)</td></tr><tr><td>Realstoff / Nassdampf</td><td>Tabellen; s = s_f + x (s_g − s_f), s_fg = h_fg / T_sat</td></tr></tbody></table>
+<p><strong>Isentrope des perfekten Gases</strong></p>
+<div class="tex">pv^\kappa = \text{const}, \qquad \frac{T_2}{T_1} = \left(\frac{p_2}{p_1}\right)^{\frac{\kappa-1}{\kappa}} = \left(\frac{v_1}{v_2}\right)^{\kappa-1}</div>
+<p>Mit Tabellen (ideales Gas, cp(T)): s⁰(T₂) = s⁰(T₁) + R · ln(p₂/p₁) und daraus T₂ bzw. h₂ ablesen.</p>
+<p><strong>Isentrope Wirkungsgrade (adiabat, Δke = Δpe = 0)</strong></p>
+<div class="tex">\eta_{T,s} = \frac{h_1 - h_2}{h_1 - h_{2,s}} \;(\text{Turbine}), \qquad \eta_{V,s} = \frac{h_1 - h_{2,s}}{h_1 - h_2} = \frac{h_{2,s} - h_1}{h_2 - h_1} \;(\text{Verdichter})</div>
+<p><strong>T-s-Diagramm</strong></p>
+<ul><li><p>Fläche unter der Kurve = q_rev = ∫T ds; umschlossene Fläche im Kreisprozess = Nettoarbeit.</p></li><li><p>Isentrope = senkrecht, Isotherme = waagerecht. Beim idealen Gas sind Isochoren steiler als Isobaren (cv &lt; cp).</p></li><li><p>Im Nassdampfgebiet fallen Isobaren und Isothermen zusammen (waagerecht); die Fläche unter der Isobaren ist Δh.</p></li><li><p>s_Dampf &gt; s_Flüssig &gt; s_Eis bei gleichem Druck.</p></li></ul>
+<p><strong>Stirling-Prozess:</strong> zwei Isothermen + zwei Isochoren mit internem Regenerator (q₂₃ = −q₄₁); mit idealem Regenerator erreicht er den Carnot-Wirkungsgrad.</p>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>ln-Terme mit Kelvin und absoluten Drücken; Vorzeichen des R·ln(p₂/p₁)-Terms ist <strong>minus</strong>.</p></li><li><p>Zuerst den isentropen Endzustand 2s bestimmen (s₂s = s₁ bei p₂), dann mit η_s den realen Zustand 2. Beim Verdichter steht h₂s im Zähler, bei der Turbine im Nenner.</p></li><li><p>Realer Endzustand einer adiabaten Turbine/eines Verdichters hat s₂ &gt; s₁; im Nassdampf x₂ aus s bestimmen: x = (s − s_f)/(s_g − s_f).</p></li><li><p>Isotherme Verdichtung eines idealen Gases: w_t = R T ln(p₁/p₂) und Q = w_t (Δh = 0); Wärme wird abgeführt (RU09 9.3).</p></li><li><p>Minimale Arbeit (z.B. Reifen aufpumpen) = reversibler Prozess mit Wärmeübertrag bei Umgebungstemperatur: W_min = p₂ V₂ ln(p₂/p₁) (VL10).</p></li></ul>
+<h2 id="kapitel-11-exergie-ausblick-vl1314">Kapitel 11 – Exergie (Ausblick VL13–14)</h2>
+<p>Exergie ist der Teil der Energie, der sich bei Umgebungszustand (T₀, p₀) maximal in Arbeit verwandeln lässt; jede Entropieerzeugung vernichtet Exergie im Umfang T₀·S_erz. Die Folien dazu liegen noch nicht vor, dieses Kapitel stützt sich auf Formelsammlung und Skript Kapitel 7.</p>
+<p><strong>Kernformeln</strong></p>
+<div class="tex">e_{x,U} = u - u_0 - T_0 (s - s_0) + p_0 (v - v_0), \qquad e_{x,str} = h - h_0 - T_0 (s - s_0) + ke + pe</div>
+<div class="tex">\dot E_{x,Q} = \left(1 - \frac{T_0}{T}\right)\dot Q, \qquad \dot E_{x,verl} = T_0\,\dot S_{erz}, \qquad \varepsilon = \frac{\dot E_{x,nutz}}{\dot E_{x,zu}}</div>
+<p>Stationärer Fliessprozess, ein Massenstrom:</p>
+<div class="tex">0 = \dot m\left[h_e - h_a - T_0 (s_e - s_a) + \Delta ke + \Delta pe\right] + \sum_j \left(1 - \frac{T_0}{T_j}\right)\dot Q_j - \sum_n \dot W_{t,n} - \dot E_{x,verl}</div>
+<p>Geschlossenes System: ΔE_x = Σ (1 − T₀/T_j) Q_j − [Σ W_V,n − p₀ (V₂ − V₁)] − E_x,verl.</p>
+<p><strong>Fallstricke</strong></p>
+<ul><li><p>Bei der Exergie der Volumenarbeit die Arbeit gegen die Umgebung p₀·ΔV abziehen; sie ist nicht nutzbar.</p></li><li><p>Wärme bei T = T₀ hat null Exergie; Wärme unter T₀ (Kälte) hat positive Exergie, der Faktor (1 − T₀/T) ist dann negativ, der Fluss läuft entgegen.</p></li><li><p>Exergieverlust immer ≥ 0; er ist dieselbe Information wie S_erz, nur mit T₀ gewichtet.</p></li><li><p>Exergetischer Wirkungsgrad ε (2nd law efficiency) nicht mit thermischem η oder Leistungszahl ε_W verwechseln.</p></li></ul>
+<p>Quellen im Ordner <em>Thermo 1</em>: ThDI_Formelsammlung (Stand 05.01.2024), ThDI_Skript, Vorlesungsfolien VL1–VL10 HS26, Rechenübungen RU01–RU09 mit Lösungen (RU09 ohne Lösung).</p>
+
+</main>
+<script>
+if(location.protocol==="file:")document.querySelectorAll("a[data-lokal]").forEach(a=>a.href=a.dataset.lokal);
+const sp=document.getElementById("sp");
+document.querySelectorAll("h2").forEach(h=>{const o=document.createElement("option");o.value=h.id;o.textContent=h.textContent;sp.append(o)});
+sp.onchange=()=>{if(sp.value)document.getElementById(sp.value).scrollIntoView()};
+addEventListener("load",()=>{if(!window.katex)return;document.querySelectorAll(".tex").forEach(d=>{try{katex.render(d.textContent,d,{displayMode:true,throwOnError:false})}catch(e){}})});
+</script>
+</body></html>
