@@ -75,9 +75,9 @@ figure.hoch img{max-width:900px;margin:0 auto}
 </div>
 <script>(function(){var n=document.querySelector('.fsnav'),d=n.querySelector('details'),p=decodeURI(location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''));n.querySelectorAll('a').forEach(function(a){var h=decodeURI(a.href);if(h===p)a.setAttribute('aria-current','page');if(p.indexOf(h.replace(/[^\/]*$/,''))===0)n.querySelector('.jetzt').textContent=a.parentNode.dataset.f});document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})();</script>
 <script>
-/* Knopf „Fehler melden“: ein Klick schickt Fach und Aufgabe über web3forms.com als E-Mail. Ohne Schlüssel gibt es keinen Knopf. Nach Änderungen: _Lernseiten/nav_verteilen.py */
-var MELDE_SCHLUESSEL='';
-if(MELDE_SCHLUESSEL)window.melden=function(name,id){
+/* Knopf „Fehler melden“: ein Klick schickt Fach und Aufgabe an die Google-Apps-Script-Seite von til (_Lernseiten/Fehlermeldungen_Code.txt). Ohne Adresse gibt es keinen Knopf. Nach Änderungen: _Lernseiten/nav_verteilen.py */
+var MELDE_URL='https://script.google.com/macros/s/AKfycbwir5YRnjMT9aTP-sKgXrH-pD3b3xCO_Gg6Eo2df6OYc1ilfWZz6r1tRk2bCsfUp-fqeA/exec';
+if(MELDE_URL)window.melden=function(name,id){
  var b=document.createElement('button'),key='gemeldet:'+location.pathname+id,fach=(document.querySelector('.fsnav .jetzt')||{}).textContent||'';
  function set(t,aus){b.textContent=t;b.disabled=!!aus;b.style.cursor=aus?'default':'';b.style.opacity=aus?'.65':''}
  b.type='button';b.title='Aufgabe ist falsch oder schlecht formatiert? Ein Klick genügt.';
@@ -85,9 +85,9 @@ if(MELDE_SCHLUESSEL)window.melden=function(name,id){
  da?set('Gemeldet, danke!',true):set('Fehler melden');
  b.onclick=function(){set('Wird gesendet …',true);
   var f=new FormData(),url=location.origin+location.pathname+'#'+encodeURIComponent(id);
-  f.append('access_key',MELDE_SCHLUESSEL);f.append('subject','Fehler gemeldet: '+fach+', '+name);f.append('Fach',fach);f.append('Aufgabe',name);f.append('Link',url);
-  fetch('https://api.web3forms.com/submit',{method:'POST',body:f})
-  .then(function(r){if(!r.ok)throw 0;set('Gemeldet, danke!',true);try{sessionStorage.setItem(key,1)}catch(e){}})
+  f.append('fach',fach);f.append('name',name);f.append('link',url);
+  fetch(MELDE_URL,{method:'POST',body:new URLSearchParams(f)}).then(function(r){return r.text()})
+  .then(function(t){if(t!=='ok')throw 0;set('Gemeldet, danke!',true);try{sessionStorage.setItem(key,1)}catch(e){}})
   .catch(function(){set('Nicht gesendet, nochmal versuchen')})};
  return b};
 </script>
