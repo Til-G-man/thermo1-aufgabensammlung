@@ -77,21 +77,35 @@ figure.hoch img{max-width:900px;margin:0 auto}
 </div>
 <script>(function(){var n=document.querySelector('.fsnav'),d=n.querySelector('details'),p=decodeURI(location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''));n.querySelectorAll('a').forEach(function(a){var h=decodeURI(a.href);if(h===p)a.setAttribute('aria-current','page');if(p.indexOf(h.replace(/[^\/]*$/,''))===0)n.querySelector('.jetzt').textContent=a.parentNode.dataset.f});document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})();</script>
 <script>
-/* Knopf „Fehler melden“: ein Klick schickt Fach und Aufgabe an die Google-Apps-Script-Seite von til (_Lernseiten/Fehlermeldungen_Code.txt). Ohne Adresse gibt es keinen Knopf. Nach Änderungen: _Lernseiten/nav_verteilen.py */
+/* Knopf „Fehler melden“: ein Klick schickt Fach und Aufgabe an die Google-Apps-Script-Seite von til (_Lernseiten/Fehlermeldungen_Code.txt), danach ist ein Kommentar möglich. Gemeldete Aufgaben bekommen einen Hinweis neben dem Titel. Ohne Adresse gibt es keinen Knopf. Nach Änderungen: _Lernseiten/nav_verteilen.py */
 var MELDE_URL='https://script.google.com/macros/s/AKfycbwir5YRnjMT9aTP-sKgXrH-pD3b3xCO_Gg6Eo2df6OYc1ilfWZz6r1tRk2bCsfUp-fqeA/exec';
-if(MELDE_URL)window.melden=function(name,id){
- var b=document.createElement('button'),key='gemeldet:'+location.pathname+id,fach=(document.querySelector('.fsnav .jetzt')||{}).textContent||'';
- function set(t,aus){b.textContent=t;b.disabled=!!aus;b.style.cursor=aus?'default':'';b.style.opacity=aus?'.65':''}
- b.type='button';b.title='Aufgabe ist falsch oder schlecht formatiert? Ein Klick genügt.';
- var da=false;try{da=sessionStorage.getItem(key)}catch(e){}
- da?set('Gemeldet, danke!',true):set('Fehler melden');
- b.onclick=function(){set('Wird gesendet …',true);
-  var f=new FormData(),url=location.origin+location.pathname+'#'+encodeURIComponent(id);
-  f.append('fach',fach);f.append('name',name);f.append('link',url);
-  fetch(MELDE_URL,{method:'POST',body:new URLSearchParams(f)}).then(function(r){return r.text()})
-  .then(function(t){if(t!=='ok')throw 0;set('Gemeldet, danke!',true);try{sessionStorage.setItem(key,1)}catch(e){}})
-  .catch(function(){set('Nicht gesendet, nochmal versuchen')})};
- return b};
+if(MELDE_URL)(function(){
+ var gemeldet=null,knoepfe=[],basis=location.origin+location.pathname.replace(/index\.html$/,'');
+ function el(t,x,stil){var e=document.createElement(t);if(x)e.textContent=x;if(stil)e.style.cssText=stil;return e}
+ function sende(d){return fetch(MELDE_URL,{method:'POST',body:new URLSearchParams(d)}).then(function(r){return r.text()}).then(function(t){if(t!=='ok')throw 0})}
+ function hinweis(b,url){var k=b.closest('article,.card'),h=k&&k.querySelector('h2,h3');
+  if(!gemeldet||!gemeldet.has(url)||!h||h.querySelector('.gemeldet'))return;
+  var s=el('span','Fehler gemeldet','display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#b7791f;color:#fff;font-size:12px;font-weight:600;vertical-align:middle');
+  s.className='gemeldet';s.title='Jemand hat gemeldet, dass hier etwas falsch oder schlecht formatiert ist.';h.append(s)}
+ function kommentar(b,d){
+  var f=el('form','','display:inline-flex;gap:6px;max-width:100%;vertical-align:middle'),i=el('input','','font:inherit;min-width:0;width:260px;padding:6px 10px;border:1px solid #7d8b99;border-radius:6px;background:transparent;color:inherit'),s=el('button','Senden');
+  i.maxLength=400;i.placeholder='Was stimmt nicht? (freiwillig)';i.setAttribute('aria-label',i.placeholder);if(b.className)s.className=b.className;f.append(i,s);b.after(f);
+  f.onsubmit=function(e){e.preventDefault();if(!i.value.trim())return i.focus();s.disabled=true;s.textContent='Wird gesendet …';
+   sende(Object.assign({text:i.value},d)).then(function(){f.replaceWith(el('span','Kommentar gesendet.'))}).catch(function(){s.disabled=false;s.textContent='Nochmal versuchen'})}}
+ window.melden=function(name,id){
+  var b=el('button'),url=basis+'#'+encodeURIComponent(id),key='gemeldet:'+location.pathname+id,da=false;
+  function set(t,aus){b.textContent=t;b.disabled=!!aus;b.style.cursor=aus?'default':'';b.style.opacity=aus?'.65':''}
+  b.type='button';b.title='Aufgabe ist falsch oder schlecht formatiert? Ein Klick genügt.';
+  try{da=sessionStorage.getItem(key)}catch(e){}
+  da?set('Gemeldet, danke!',true):set('Fehler melden');
+  b.onclick=function(){set('Wird gesendet …',true);
+   var d={fach:(document.querySelector('.fsnav .jetzt')||{}).textContent||'',name:name,link:url};
+   sende(d).then(function(){set('Gemeldet, danke!',true);try{sessionStorage.setItem(key,1)}catch(e){}
+    if(gemeldet){gemeldet.add(url);hinweis(b,url);kommentar(b,d)}}).catch(function(){set('Nicht gesendet, nochmal versuchen')})};
+  if(gemeldet)setTimeout(hinweis,0,b,url);else knoepfe.push([b,url]);
+  return b};
+ fetch(MELDE_URL+'?was=gemeldet').then(function(r){return r.json()}).then(function(a){gemeldet=new Set(a);knoepfe.forEach(function(k){hinweis(k[0],k[1])});knoepfe=[]}).catch(function(){});
+})();
 </script>
 <script>
 /* Leiste verschwindet beim Runterscrollen und kommt beim Hochscrollen zurück; angeheftete Kopfzeilen rücken mit. */
