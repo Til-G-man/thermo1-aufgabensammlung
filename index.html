@@ -52,22 +52,37 @@ article{background:var(--fl);border:1px solid var(--li);border-radius:10px;margi
 <body>
 <!-- FSNAV:START (gemeinsame Navigation aller Lernseiten, bei allen Seiten gleich halten) -->
 <style>
-.fsnav{all:initial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:6px 14px;background:#1f2933;color:#cfd8e3;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:50}
-.fsnav b{color:#fff;font-weight:600;margin-right:4px}
-.fsnav .g{display:inline-flex;align-items:center;gap:6px}
-.fsnav .g>span{color:#9fb0c3}
-.fsnav a{color:#e6edf5;text-decoration:none;padding:2px 8px;border-radius:5px;border:1px solid transparent}
-.fsnav a:hover{border-color:#6b7d91}
+.fsnav{all:initial;display:block;background:#1f2933;color:#e6edf5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:60}
+.fsnav *{box-sizing:border-box}
+.fsnav details{display:block;width:max-content;max-width:100%;position:relative}
+.fsnav summary{list-style:none;cursor:pointer;padding:8px 16px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;user-select:none}
+.fsnav summary::-webkit-details-marker{display:none}
+.fsnav summary::after{content:"";width:7px;height:7px;border:solid #9fb0c3;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.fsnav details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.fsnav summary:hover{background:#2c3946}
+.fsnav summary span{color:#9fb0c3;font-weight:400}
+.fsnav ul{position:absolute;left:8px;top:100%;margin:0;padding:6px;list-style:none;background:#1f2933;border:1px solid #46566a;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);width:max-content;max-width:calc(100vw - 16px)}
+.fsnav li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:4px 6px;border-radius:6px}
+.fsnav li+li{border-top:1px solid #33414f}
+.fsnav li>b{min-width:130px;color:#fff;font-weight:600}
+.fsnav a{color:#cfe0f2;text-decoration:none;padding:5px 9px;border-radius:5px}
+.fsnav a:hover{background:#33414f}
 .fsnav a[aria-current=page]{background:#e6edf5;color:#1f2933;font-weight:600}
+.fsnav summary:focus-visible,.fsnav a:focus-visible{outline:2px solid #7fb2e5;outline-offset:-2px}
+@media (max-width:560px){.fsnav li>b{width:100%}}
 @media print{.fsnav{display:none}}
 </style>
 <div class="fsnav" role="navigation" aria-label="Lernseiten">
-<b>ETH HS26</b>
-<span class="g"><span>Analysis III</span><a data-k="ana-fs" href="https://til-g-man.github.io/analysis3-formelsammlung/">Formelsammlung</a><a data-k="ana-auf" href="https://til-g-man.github.io/analysis3-aufgabensammlung/">Aufgaben</a></span>
-<span class="g"><span>Mechanik III</span><a data-k="mech-auf" href="https://til-g-man.github.io/mechanik3-aufgabensammlung/">Aufgaben</a></span>
-<span class="g"><span>Thermo 1</span><a data-k="thermo-zf" href="https://til-g-man.github.io/thermo1-aufgabensammlung/Zusammenfassung%20Thermo%201.html">Zusammenfassung</a><a data-k="thermo-auf" href="https://til-g-man.github.io/thermo1-aufgabensammlung/">Aufgaben</a></span>
+<details><summary><span>Fach:</span><b class="jetzt">wählen</b></summary>
+<ul>
+<li data-f="Analysis III"><b>Analysis III</b><a href="https://til-g-man.github.io/analysis3-aufgabensammlung/">Aufgaben</a><a href="https://til-g-man.github.io/analysis3-aufgabensammlung/material.html">Vorlesungsmaterial</a><a href="https://til-g-man.github.io/analysis3-formelsammlung/">Formelsammlung</a></li>
+<li data-f="Mechanik III"><b>Mechanik III</b><a href="https://til-g-man.github.io/mechanik3-aufgabensammlung/">Aufgaben</a><a href="https://til-g-man.github.io/mechanik3-aufgabensammlung/material.html">Vorlesungsmaterial</a></li>
+<li data-f="Thermo 1"><b>Thermo 1</b><a href="https://til-g-man.github.io/thermo1-aufgabensammlung/">Aufgaben</a><a href="https://til-g-man.github.io/thermo1-aufgabensammlung/material.html">Vorlesungsmaterial</a><a href="https://til-g-man.github.io/thermo1-aufgabensammlung/Zusammenfassung%20Thermo%201.html">Zusammenfassung</a></li>
+<li data-f="E-Technik I"><b>E-Technik I</b><a href="https://til-g-man.github.io/etechnik1-aufgabensammlung/">Aufgaben</a><a href="https://til-g-man.github.io/etechnik1-aufgabensammlung/material.html">Vorlesungsmaterial</a></li>
+<li data-f="Control Systems I"><b>Control Systems I</b><a href="https://til-g-man.github.io/controlsystems1-aufgabensammlung/">Aufgaben</a><a href="https://til-g-man.github.io/controlsystems1-aufgabensammlung/material.html">Vorlesungsmaterial</a></li>
+</ul></details>
 </div>
-<script>(function(){var p=location.href.replace(/index\.html$/,'').split('#')[0].split('?')[0];document.querySelectorAll('.fsnav a').forEach(function(a){if(decodeURI(a.href)===decodeURI(p))a.setAttribute('aria-current','page')})})();</script>
+<script>(function(){var n=document.querySelector('.fsnav'),d=n.querySelector('details'),p=decodeURI(location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''));n.querySelectorAll('a').forEach(function(a){var h=decodeURI(a.href);if(h===p)a.setAttribute('aria-current','page');if(p.indexOf(h.replace(/[^\/]*$/,''))===0)n.querySelector('.jetzt').textContent=a.parentNode.dataset.f});document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})();</script>
 <!-- FSNAV:END -->
 
 <header><h1>Thermo 1 Aufgaben</h1>
