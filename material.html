@@ -99,9 +99,9 @@ if(MELDE_URL)window.melden=function(name,id){
  var n=document.querySelector('.fsnav'),d=n.querySelector('details'),da=true,alt=scrollY;
  function setze(){var h=da?n.offsetHeight:0;
   document.querySelectorAll('body>header,body>nav,aside').forEach(function(e){
-   e.style.top=e.style.maxHeight='';var c=getComputedStyle(e);if(c.position!=='sticky')return;
-   var t=parseFloat(c.top)||0;e.style.transition='top .2s';e.style.top=t+h+'px';
-   if(h&&e.tagName==='ASIDE'&&c.maxHeight!=='none')e.style.maxHeight='calc('+c.maxHeight+' - '+h+'px)'})}
+   var vor=e.style.top;e.style.transition='none';e.style.top=e.style.maxHeight='';var c=getComputedStyle(e);if(c.position!=='sticky')return;
+   var t=parseFloat(c.top)||0,m=c.maxHeight;e.style.top=vor;e.offsetTop;e.style.transition='top .2s';e.style.top=t+h+'px';
+   if(h&&e.tagName==='ASIDE'&&m!=='none')e.style.maxHeight='calc('+m+' - '+h+'px)'})}
  function zeige(x){if(x===da)return;da=x;n.classList.toggle('weg',!x);if(!x)d.open=false;setze()}
  addEventListener('scroll',function(){
   var y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),w=y-alt;
