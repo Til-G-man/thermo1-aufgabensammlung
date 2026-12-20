@@ -54,7 +54,9 @@ article{background:var(--fl);border:1px solid var(--li);border-radius:10px;margi
 <body>
 <!-- FSNAV:START (gemeinsame Navigation aller Lernseiten, bei allen Seiten gleich halten) -->
 <style>
-.fsnav{all:initial;display:block;background:#1f2933;color:#e6edf5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:60}
+.fsnav{all:initial;display:block;background:#1f2933;color:#e6edf5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;position:sticky;top:0;z-index:60;transition:transform .2s}
+.fsnav.weg{transform:translateY(-101%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
+@media (prefers-reduced-motion:reduce){.fsnav,.fsnav.weg{transition:none}}
 .fsnav *{box-sizing:border-box}
 .fsnav details{display:block;width:max-content;max-width:100%;position:relative}
 .fsnav summary{list-style:none;cursor:pointer;padding:8px 16px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;user-select:none}
@@ -101,6 +103,25 @@ if(MELDE_URL)window.melden=function(name,id){
   .then(function(t){if(t!=='ok')throw 0;set('Gemeldet, danke!',true);try{sessionStorage.setItem(key,1)}catch(e){}})
   .catch(function(){set('Nicht gesendet, nochmal versuchen')})};
  return b};
+</script>
+<script>
+/* Leiste verschwindet beim Runterscrollen und kommt beim Hochscrollen zurück; angeheftete Kopfzeilen rücken mit. */
+(function(){
+ var n=document.querySelector('.fsnav'),d=n.querySelector('details'),da=true,alt=scrollY;
+ function setze(){var h=da?n.offsetHeight:0;
+  document.querySelectorAll('body>header,body>nav,aside').forEach(function(e){
+   e.style.top=e.style.maxHeight='';var c=getComputedStyle(e);if(c.position!=='sticky')return;
+   var t=parseFloat(c.top)||0;e.style.transition='top .2s';e.style.top=t+h+'px';
+   if(h&&e.tagName==='ASIDE'&&c.maxHeight!=='none')e.style.maxHeight='calc('+c.maxHeight+' - '+h+'px)'})}
+ function zeige(x){if(x===da)return;da=x;n.classList.toggle('weg',!x);if(!x)d.open=false;setze()}
+ addEventListener('scroll',function(){
+  var y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),w=y-alt;
+  if(y<=n.offsetHeight){alt=y;return zeige(true)}
+  if(Math.abs(w)<4)return;alt=y;
+  if(w>0)zeige(false);else if(w>-600)zeige(true)},{passive:true});
+ addEventListener('resize',setze);
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',setze):setze();
+})();
 </script>
 <!-- FSNAV:END -->
 
