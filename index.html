@@ -94,7 +94,7 @@ window.melden=function(name,id){
  var da=false;try{da=sessionStorage.getItem(key)}catch(e){}
  da?set('Gemeldet, danke!',true):set('Fehler melden');
  b.onclick=function(){set('Wird gesendet …',true);
-  fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:'lernseiten-fehler-23bce2779b45',title:'Fehler gemeldet: '+fach,message:name,click:location.origin+location.pathname+'#'+encodeURIComponent(id)})})
+  fetch('https://ntfy.sh/lernseiten-fehler-23bce2779b45?'+new URLSearchParams({title:'Fehler gemeldet: '+fach,click:location.origin+location.pathname+'#'+encodeURIComponent(id)}),{method:'POST',body:name})
   .then(function(r){if(!r.ok)throw 0;set('Gemeldet, danke!',true);try{sessionStorage.setItem(key,1)}catch(e){}})
   .catch(function(){set('Nicht gesendet, nochmal versuchen')})};
  return b};
